@@ -24,6 +24,11 @@ article{background:var(--cream);color:var(--black);border-radius:8px;padding:1.2
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;margin-top:1rem}
 .primary{background:var(--black);color:var(--cream);border-radius:6px;display:inline-block;padding:.7rem .9rem;font-weight:650;text-decoration:none}
 .primary:hover{text-decoration:underline}
+.setup{margin-top:1.75rem;scroll-margin-top:1rem}
+.setup h3,.setup h4{margin:1rem 0 .4rem}
+.setup ol{padding-left:1.45rem}
+.setup li+li{margin-top:.55rem}
+.setup code{overflow-wrap:anywhere}
 footer{margin-top:1.5rem}
 </style>
 </head>
@@ -31,7 +36,20 @@ footer{margin-top:1.5rem}
 <a href="../">Bunhouse Labs</a>
 <header><img src="../frankesso-logo.png" width="256" height="256" alt=""><h1>Download Frankesso</h1><p>An offline-first AI assistant designed to run on your own device.</p></header>
 <article aria-labelledby="windows"><p class="label">Available · v0.1.0 source preview</p><h2 id="windows">Windows</h2><p>A command-line preview for people comfortable with Python. Requires a separate llama.cpp runner and Qwen3-4B model. This download is source code, not an installer.</p>
-<div class="links"><a class="primary" href="https://github.com/hayleyw7/frankesso-ai/archive/refs/tags/v0.1.0.zip">Download source ZIP</a><a href="https://github.com/hayleyw7/frankesso-ai/blob/v0.1.0/README.md">Setup guide</a></div></article>
+<div class="links"><a class="primary" href="https://github.com/hayleyw7/frankesso-ai/archive/refs/tags/v0.1.0.zip">Download source ZIP</a><a href="#windows-setup">Setup guide</a></div>
+<section id="windows-setup" class="setup" aria-labelledby="windows-setup-title">
+<h3 id="windows-setup-title">Windows setup guide</h3>
+<p>This guide is for the v0.1.0 command-line source preview.</p>
+<ol>
+<li>Download and unzip the source ZIP. Keep <code>Start Frankesso.cmd</code> next to the <code>agent</code> folder.</li>
+<li>Make sure Python is on your PATH. You also need an existing llama.cpp runtime folder containing <code>runner/llama-server.exe</code> and <code>models/Qwen3-4B-Q4_K_M.gguf</code>. Frankesso does not download these for you.</li>
+<li>Create the <code>%LOCALAPPDATA%\Frankesso</code> folder if needed. Copy <code>agent/access.example.json</code> into it as <code>access.json</code>, then set <code>runtime_root</code> to your llama.cpp runtime folder. In JSON, use doubled backslashes for Windows paths, for example <code>"C:\\AI\\LocalAI"</code>. Leave <code>approved_local_roots</code> empty to limit Frankesso to temporary files.</li>
+<li>Run <code>Start Frankesso.cmd</code> from the unzipped folder. Type <code>/quit</code> to exit.</li>
+</ol>
+<h4>Optional features and limits</h4>
+<p>PDF text and image metadata need <code>pypdf</code> and Pillow if you're using your own Python. You can point <code>private_skills_root</code> at a folder of local Markdown skills. Once a session accesses that folder, web search is disabled for that session.</p>
+<p>Frankesso runs the model locally, without a paid AI API. It can search and edit text in approved folders and extract text from some documents. Every file edit and optional web search requires approval. It cannot run shell commands or automate a browser, and the model can make mistakes.</p>
+</section></article>
 <article aria-labelledby="android"><p class="label">In testing</p><h2 id="android">Android</h2><p>No public Android build yet. The offline chat build needs a handset test before release.</p></article>
 <article aria-labelledby="macos"><p class="label">In development</p><h2 id="macos">Mac</h2><p>An Apple Silicon build is in development. There is no public Mac installer yet.</p></article>
 <footer><a href="https://github.com/hayleyw7/frankesso-ai/releases">All releases on GitHub</a></footer>
