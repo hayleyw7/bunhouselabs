@@ -10,7 +10,7 @@
   const androidRelease = { href: 'https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.1-android-preview.1/Frankesso-2.0.1-Android-arm64.apk', sha256: '3177fb7cc7a2c731a534af5f4bb18f1f8ae854f7f17cc30ef11e464400e65aac', size: 1123436068 };
   const installer = {
     'windows-download': ['Frankesso for Windows', 'Download for Windows'],
-    'android-apk-download': ['Frankesso for Android', 'Download APK'],
+    'android-apk-download': ['Frankesso', 'Download APK'],
   };
   for (const link of document.querySelectorAll('a[data-itch-game], a[data-limerickster-link], a#windows-download, a#android-apk-download')) {
     const game = link.dataset.itchGame;
