@@ -24,3 +24,12 @@ ready. Do not use Actions artifacts, debug APKs, or unverified mirrors.
 5. Run `python3 scripts/check_downloads.py`. The Pages workflow runs this gate
    before publishing. It validates link and checksum metadata, not the hosted
    bytes or publisher signature. Do not skip step 3.
+
+## Explicitly approved unsigned Windows preview
+
+The allowlist has one exact GitHub prerelease URL, size, and digest for the
+unsigned Windows preview. Show the unsigned warning visibly and in the
+confirmation dialog. Verify the public artifact by downloading it over HTTPS,
+following only the expected GitHub release-asset redirect, and checking its full
+SHA-256 and file size before enabling the link. This exception does not cover
+Android, other builds, or stable releases.

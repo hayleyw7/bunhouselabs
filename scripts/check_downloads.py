@@ -7,6 +7,7 @@ from pathlib import Path
 PAGES = ("index.html", "frankesso/index.html")
 PLATFORMS = {"windows-download": ("exe", "zip"), "android-apk-download": ("apk",)}
 HOST = "https://downloads.bunhouselabs.com"
+WINDOWS_PREVIEW = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.0-windows-preview.1/Frankesso-2.0.0-Windows-x64-Online-Setup.exe", "2d91b63d5d2401feffde912a9b0a96aed05528d288ab879a1c8c7b2fba88f75d", "17109511")
 
 
 class DownloadPage(HTMLParser):
@@ -57,7 +58,10 @@ def validate(pages):
             else:
                 suffix = "|".join(extensions)
                 url = rf"{re.escape(HOST)}/frankesso/v[0-9]+\.[0-9]+\.[0-9]+/frankesso-[a-z0-9]+(?:[._-][a-z0-9]+)*\.(?:{suffix})"
-                if (tag != "a" or not re.fullmatch(url, href or "")
+                unsigned_preview = attrs.get("data-unsigned-preview") == "true"
+                approved_preview = key == "windows-download" and unsigned_preview and (href, digest, size) == WINDOWS_PREVIEW
+                approved_host = not unsigned_preview and re.fullmatch(url, href or "")
+                if (tag != "a" or not (approved_host or approved_preview)
                         or not re.fullmatch(r"[a-f0-9]{64}", digest or "")
                         or not digest.strip("0")
                         or not re.fullmatch(r"[1-9][0-9]{0,11}", size or "")

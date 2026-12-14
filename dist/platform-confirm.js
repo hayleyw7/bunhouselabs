@@ -6,6 +6,7 @@
   const confirm = document.getElementById('platform-confirm-continue');
   let trigger = null;
 
+  const windowsPreview = { href: 'https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.0-windows-preview.1/Frankesso-2.0.0-Windows-x64-Online-Setup.exe', sha256: '2d91b63d5d2401feffde912a9b0a96aed05528d288ab879a1c8c7b2fba88f75d', size: 17109511 };
   const installer = {
     'windows-download': ['Frankesso for Windows', 'Download for Windows'],
     'android-apk-download': ['Frankesso for Android', 'Download APK'],
@@ -15,14 +16,16 @@
     const platform = Object.hasOwn(installer, link.id) ? installer[link.id] : null;
     const url = new URL(link.href);
     const bytes = Number(link.dataset.sizeBytes);
+    const preview = link.id === 'windows-download' && link.dataset.unsignedPreview === 'true'
+      && url.href === windowsPreview.href && link.dataset.sha256 === windowsPreview.sha256 && bytes === windowsPreview.size;
     if (game ? url.origin !== 'https://bunhouse.itch.io'
-      : !platform || url.origin !== 'https://downloads.bunhouselabs.com' || !Number.isSafeInteger(bytes) || bytes <= 0) continue;
+      : !platform || (!preview && url.origin !== 'https://downloads.bunhouselabs.com') || !Number.isSafeInteger(bytes) || bytes <= 0) continue;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
       event.preventDefault();
       trigger = link;
-      title.textContent = game || platform[0];
+      title.textContent = game || (preview ? 'Frankesso Windows preview' : platform[0]);
       const unit = bytes >= 1e9 ? 1e9 : 1e6;
       const size = game ? '' : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(bytes / unit)} ${bytes >= 1e9 ? 'GB' : 'MB'}`;
       detail.hidden = Boolean(game);
@@ -30,7 +33,7 @@
         detail.textContent = '';
         dialog.removeAttribute('aria-describedby');
       } else {
-        detail.textContent = link.id === 'android-apk-download' ? `${size}. Installs outside Google Play.` : `${size} download.`;
+        detail.textContent = preview ? `${size} unsigned installer. Windows may warn or block it. Setup needs internet once to download the 2.5 GB model. Chat works offline after setup.` : link.id === 'android-apk-download' ? `${size}. Installs outside Google Play.` : `${size} download.`;
         dialog.setAttribute('aria-describedby', detail.id);
       }
       confirm.textContent = game ? 'Play on itch.io' : platform[1];
