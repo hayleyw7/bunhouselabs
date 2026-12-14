@@ -25,7 +25,7 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
       event.preventDefault();
       trigger = link;
-      title.textContent = game || (preview ? 'Frankesso Windows preview' : platform[0]);
+      title.textContent = game || (preview ? 'Frankesso' : platform[0]);
       const unit = bytes >= 1e9 ? 1e9 : 1e6;
       const size = game ? '' : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(bytes / unit)} ${bytes >= 1e9 ? 'GB' : 'MB'}`;
       detail.hidden = Boolean(game);
@@ -33,7 +33,7 @@
         detail.textContent = '';
         dialog.removeAttribute('aria-describedby');
       } else {
-        detail.textContent = preview ? `${size} unsigned installer. Windows may warn or block it. Setup needs internet once to download the 2.5 GB model. Chat works offline after setup.` : link.id === 'android-apk-download' ? `${size}. Installs outside Google Play.` : `${size} download.`;
+        detail.textContent = preview ? "Frankesso is an indie app, and its Windows installer isn’t signed yet. You might see a Windows warning when you open it. You’ll only need an internet connection during setup." : link.id === 'android-apk-download' ? `${size}. Installs outside Google Play.` : `${size} download.`;
         dialog.setAttribute('aria-describedby', detail.id);
       }
       confirm.textContent = game ? 'Play on itch.io' : platform[1];
