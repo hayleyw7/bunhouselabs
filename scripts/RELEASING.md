@@ -32,3 +32,10 @@ unsigned Windows preview. Show the unsigned warning in the confirmation dialog b
 following only the expected GitHub release-asset redirect, and checking its full
 SHA-256 and file size before enabling the link. This exception does not cover
 Android, other builds, or stable releases.
+
+## Pinned signed Android release
+
+For the direct Android APK hosted on GitHub, the gate pins the full versioned URL,
+byte count, and digest. Check GitHub's asset digest against the signed APK and verify
+its Android certificate and package ID before enabling the link. This does not
+enable the Google Play icon or authorize a different package, key, or release.

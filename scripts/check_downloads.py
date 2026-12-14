@@ -9,6 +9,8 @@ PLATFORMS = {"windows-download": ("exe", "zip"), "android-apk-download": ("apk",
 HOST = "https://downloads.bunhouselabs.com"
 WINDOWS_PREVIEW = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.0-windows-preview.1/Frankesso-2.0.0-Windows-x64-Online-Setup.exe", "2d91b63d5d2401feffde912a9b0a96aed05528d288ab879a1c8c7b2fba88f75d", "17109511")
 
+ANDROID_RELEASE = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.1-android-preview.1/Frankesso-2.0.1-Android-arm64.apk", "3177fb7cc7a2c731a534af5f4bb18f1f8ae854f7f17cc30ef11e464400e65aac", "1123436068")
+
 
 class DownloadPage(HTMLParser):
     def __init__(self, html):
@@ -61,7 +63,8 @@ def validate(pages):
                 unsigned_preview = attrs.get("data-unsigned-preview") == "true"
                 approved_preview = key == "windows-download" and unsigned_preview and (href, digest, size) == WINDOWS_PREVIEW
                 approved_host = not unsigned_preview and re.fullmatch(url, href or "")
-                if (tag != "a" or not (approved_host or approved_preview)
+                approved_android = key == "android-apk-download" and not unsigned_preview and (href, digest, size) == ANDROID_RELEASE
+                if (tag != "a" or not (approved_host or approved_preview or approved_android)
                         or not re.fullmatch(r"[a-f0-9]{64}", digest or "")
                         or not digest.strip("0")
                         or not re.fullmatch(r"[1-9][0-9]{0,11}", size or "")
