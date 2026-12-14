@@ -28,8 +28,7 @@ ready. Do not use Actions artifacts, debug APKs, or unverified mirrors.
 ## Explicitly approved unsigned Windows preview
 
 The allowlist has one exact GitHub prerelease URL, size, and digest for the
-unsigned Windows preview. Show the unsigned warning visibly and in the
-confirmation dialog. Verify the public artifact by downloading it over HTTPS,
+unsigned Windows preview. Show the unsigned warning in the confirmation dialog before download. Verify the public artifact by downloading it over HTTPS,
 following only the expected GitHub release-asset redirect, and checking its full
 SHA-256 and file size before enabling the link. This exception does not cover
 Android, other builds, or stable releases.
