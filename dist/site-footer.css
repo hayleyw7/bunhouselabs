@@ -5,3 +5,11 @@ body.site-page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:co
 .site-footer a{color:inherit;text-decoration:none;text-underline-offset:.2em}
 .site-footer a:hover,.site-footer a:focus-visible{text-decoration:underline}
 .site-footer a:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+
+/* Keep utility links with each other instead of wrapping Contact on its own. */
+@media (max-width: 600px){
+  .site-footer nav{gap:0 1.2rem}
+  .site-footer nav::after{content:"";flex-basis:100%;order:1}
+  .site-footer nav a{display:inline-flex;align-items:center;min-height:24px;padding-block:.2rem}
+  .site-footer nav a[href="/privacy/"],.site-footer nav a[href^="mailto:"]{order:2}
+}
