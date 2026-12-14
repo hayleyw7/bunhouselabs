@@ -25,8 +25,14 @@
       title.textContent = game || platform[0];
       const unit = bytes >= 1e9 ? 1e9 : 1e6;
       const size = game ? '' : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(bytes / unit)} ${bytes >= 1e9 ? 'GB' : 'MB'}`;
-      detail.textContent = game ? 'Opens the game’s itch.io page.'
-        : (link.id === 'android-apk-download' ? `${size}. Installs outside Google Play.` : `${size} download.`);
+      detail.hidden = Boolean(game);
+      if (detail.hidden) {
+        detail.textContent = '';
+        dialog.removeAttribute('aria-describedby');
+      } else {
+        detail.textContent = link.id === 'android-apk-download' ? `${size}. Installs outside Google Play.` : `${size} download.`;
+        dialog.setAttribute('aria-describedby', detail.id);
+      }
       confirm.textContent = game ? 'Play on itch.io' : platform[1];
       confirm.href = url.href;
       dialog.showModal();

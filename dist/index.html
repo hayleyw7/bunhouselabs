@@ -43,7 +43,6 @@ footer{padding-block:1.5rem 2rem}footer .shell{display:flex;align-items:center;j
 }
 .card p.download-row{margin:0 0 .9rem;font-weight:600}.download-row a:focus-visible{outline-color:#141414}
 .coming-soon{position:relative;display:inline-flex;cursor:not-allowed}.coming-soon>.platform-icon:disabled{pointer-events:none}.coming-soon-tooltip{display:none;position:absolute;z-index:2;bottom:calc(100% + .4rem);inset-inline-start:0;padding:.35rem .5rem;border-radius:4px;background:#141414;color:#f7efdc;font:600 .7rem/1.2 system-ui;white-space:nowrap;pointer-events:none}.coming-soon:hover .coming-soon-tooltip{display:block}
-.playtest-dialog{box-sizing:border-box;width:min(34rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;margin:auto;padding:1.25rem;border:0;border-radius:8px;background:#f7efdc;color:#141414;color-scheme:light}.playtest-dialog::backdrop{background:#000a}.playtest-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}.playtest-heading h2{font:normal 1.6rem/1.2 var(--serif)}.playtest-close{border:0;background:transparent;color:inherit;font:1.5rem/1 system-ui;min-width:2.75rem;min-height:2.75rem;cursor:pointer}.playtest-dialog p{margin:.5rem 0 1rem}.playtest-dialog a:focus-visible,.playtest-close:focus-visible{outline:2px dashed #141414;outline-offset:3px}.playtest-continue{display:inline-flex;align-items:center;min-height:2.75rem;border-radius:4px;padding:.45rem .8rem;background:#141414;color:#f7efdc;font-weight:600;text-decoration:none}
 </style><link rel="stylesheet" href="platform-confirm.css">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -75,9 +74,9 @@ footer{padding-block:1.5rem 2rem}footer .shell{display:flex;align-items:center;j
   dialog.addEventListener('close', () => link.focus());
 })();
 </script>
-<dialog class="platform-confirm" id="platform-confirm" aria-labelledby="platform-confirm-title" aria-describedby="platform-confirm-detail">
+<dialog class="platform-confirm" id="platform-confirm" aria-labelledby="platform-confirm-title">
   <div class="platform-confirm-heading"><h2 id="platform-confirm-title"></h2><form method="dialog"><button class="platform-confirm-close" type="submit" aria-label="Close">&times;</button></form></div>
-  <p id="platform-confirm-detail"></p>
+  <p id="platform-confirm-detail" hidden></p>
   <a id="platform-confirm-continue" class="platform-confirm-continue" rel="noreferrer"></a>
 </dialog>
 <script defer src="platform-confirm.js"></script>
