@@ -12,8 +12,9 @@
     'windows-download': ['Frankesso for Windows', 'Download for Windows'],
     'android-apk-download': ['Frankesso for Android', 'Download APK'],
   };
-  for (const link of document.querySelectorAll('a[data-itch-game], a#windows-download, a#android-apk-download')) {
+  for (const link of document.querySelectorAll('a[data-itch-game], a[data-limerickster-link], a#windows-download, a#android-apk-download')) {
     const game = link.dataset.itchGame;
+    const limerickster = link.hasAttribute('data-limerickster-link');
     const platform = Object.hasOwn(installer, link.id) ? installer[link.id] : null;
     const url = new URL(link.href);
     const bytes = Number(link.dataset.sizeBytes);
@@ -22,16 +23,17 @@
     const android = link.id === 'android-apk-download' && url.href === androidRelease.href
       && link.dataset.sha256 === androidRelease.sha256 && bytes === androidRelease.size;
     if (game ? url.origin !== 'https://bunhouse.itch.io'
+      : limerickster ? url.href !== 'https://bunhouselabs-limerickster.hf.space/'
       : !platform || (!preview && !android && url.origin !== 'https://downloads.bunhouselabs.com') || !Number.isSafeInteger(bytes) || bytes <= 0) continue;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
       event.preventDefault();
       trigger = link;
-      title.textContent = game || (preview ? 'Frankesso' : platform[0]);
+      title.textContent = game || (limerickster ? 'Limerickster' : preview ? 'Frankesso' : platform[0]);
       const unit = bytes >= 1e9 ? 1e9 : 1e6;
-      const size = game ? '' : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(bytes / unit)} ${bytes >= 1e9 ? 'GB' : 'MB'}`;
-      detail.hidden = Boolean(game);
+      const size = (game || limerickster) ? '' : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(bytes / unit)} ${bytes >= 1e9 ? 'GB' : 'MB'}`;
+      detail.hidden = Boolean(game || limerickster);
       if (detail.hidden) {
         detail.textContent = '';
         dialog.removeAttribute('aria-describedby');
@@ -39,7 +41,7 @@
         detail.textContent = preview ? "Frankesso is an indie app, and its Windows installer isn’t signed yet. You might see a Windows warning when you open it. You’ll only need an internet connection during setup." : link.id === 'android-apk-download' ? `${size}. For ARM64 devices running Android 8 or later. Installs outside Google Play.` : `${size} download.`;
         dialog.setAttribute('aria-describedby', detail.id);
       }
-      confirm.textContent = game ? 'Play on itch.io' : platform[1];
+      confirm.textContent = game ? 'Play on itch.io' : limerickster ? 'Open on Hugging Face' : platform[1];
       confirm.href = url.href;
       dialog.showModal();
     });
