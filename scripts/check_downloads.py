@@ -9,7 +9,7 @@ PLATFORMS = {"windows-download": ("exe", "zip"), "android-apk-download": ("apk",
 HOST = "https://downloads.bunhouselabs.com"
 WINDOWS_PREVIEW = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.0-windows-preview.1/Frankesso-2.0.0-Windows-x64-Online-Setup.exe", "2d91b63d5d2401feffde912a9b0a96aed05528d288ab879a1c8c7b2fba88f75d", "17109511")
 
-ANDROID_RELEASE = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.1-android-preview.1/Frankesso-2.0.1-Android-arm64.apk", "3177fb7cc7a2c731a534af5f4bb18f1f8ae854f7f17cc30ef11e464400e65aac", "1123436068")
+ANDROID_RELEASE = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.2-android-preview.1/Frankesso-2.0.2-Android-arm64.apk", "bd6783d576ff7f1401ec200aa2abbe86ac3f3260536d7a3bc99720ee6d4fbe28", "1123436068")
 
 
 class DownloadPage(HTMLParser):
