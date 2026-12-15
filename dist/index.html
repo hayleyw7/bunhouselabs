@@ -87,6 +87,10 @@ h1,h2,h3,p{margin:0}h1{font:normal clamp(3rem,7vw,6.7rem)/.95 var(--serif);lette
     dialog.showModal();
   });
   dialog.addEventListener('close', () => link.focus());
+
+  if (new URLSearchParams(window.location.search).get('playtest') === 'critterwave') {
+    dialog.showModal();
+  }
 })();
 </script>
 <dialog class="platform-confirm" id="platform-confirm" aria-labelledby="platform-confirm-title">
