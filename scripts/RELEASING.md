@@ -25,13 +25,13 @@ ready. Do not use Actions artifacts, debug APKs, or unverified mirrors.
    before publishing. It validates link and checksum metadata, not the hosted
    bytes or publisher signature. Do not skip step 3.
 
-## Explicitly approved unsigned Windows preview
+## Explicitly approved unsigned Windows release
 
-The allowlist has one exact GitHub prerelease URL, size, and digest for the
-unsigned Windows preview. Show the unsigned warning in the confirmation dialog before download. Verify the public artifact by downloading it over HTTPS,
+The allowlist has one exact GitHub release URL, size, and digest for the
+unsigned Windows release. Show the unsigned warning in the confirmation dialog before download. Verify the public artifact by downloading it over HTTPS,
 following only the expected GitHub release-asset redirect, and checking its full
 SHA-256 and file size before enabling the link. This exception does not cover
-Android, other builds, or stable releases.
+Android or any other builds.
 
 ## Pinned signed Android release
 
