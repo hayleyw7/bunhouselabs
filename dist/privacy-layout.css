@@ -1,0 +1,22 @@
+/* Shared layout for the privacy index and each app policy. */
+:root{color-scheme:dark;--cream:#f7efdc;--ink:#141414;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#000;color:var(--cream);font:1rem/1.55 system-ui,sans-serif}
+.shell{width:min(73rem,calc(100% - 3rem));margin-inline:auto}
+.studio-hero{text-align:center;padding-block:clamp(.75rem,2vw,1.5rem) clamp(2rem,5vw,4rem)}
+.studio-hero a{display:block;margin:auto;width:min(100%,55rem);line-height:0;overflow:hidden}
+.wordmark{display:block;width:100%;height:auto;margin-block:-6% -8%}
+a:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+
+.policy-card{width:min(46rem,calc(100% - 3rem));margin:0 auto;padding:clamp(1.25rem,4vw,2.5rem);background:var(--cream);color:var(--ink);border-radius:8px;color-scheme:light;overflow-wrap:anywhere}
+.policy-card article{max-width:66ch;margin-inline:auto}
+.policy-card h1{font: bold clamp(2rem,4.5vw,2.75rem)/1.12 var(--serif);margin:0 0 1.25rem}
+.policy-card h2{font-size:1.35rem;line-height:1.25;margin:1.65rem 0 .6rem}
+.policy-card p{margin:.7rem 0;line-height:1.6}
+.policy-card a,.policy-card a:visited{color:var(--ink);text-underline-offset:.2em}
+.policy-card code{overflow-wrap:anywhere}
+@media(max-width:38rem){
+  .shell,.policy-card{width:calc(100% - 2rem)}
+  .studio-hero{padding-block-end:calc(clamp(2rem,5vw,4rem) + .75rem)}
+  .studio-hero a{width:calc(100% + 1rem);margin-inline:-.5rem}
+}
