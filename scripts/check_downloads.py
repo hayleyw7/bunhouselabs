@@ -7,9 +7,9 @@ from pathlib import Path
 PAGES = ("index.html", "frankesso/index.html")
 PLATFORMS = {"windows-download": ("exe", "zip"), "android-apk-download": ("apk",)}
 HOST = "https://downloads.bunhouselabs.com"
-WINDOWS_PREVIEW = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.0-windows-preview.1/Frankesso-2.0.0-Windows-x64-Online-Setup.exe", "2d91b63d5d2401feffde912a9b0a96aed05528d288ab879a1c8c7b2fba88f75d", "17109511")
+WINDOWS_UNSIGNED_RELEASE = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.0-windows/Frankesso-2.0.0-Windows-x64-Online-Setup.exe", "2d91b63d5d2401feffde912a9b0a96aed05528d288ab879a1c8c7b2fba88f75d", "17109511")
 
-ANDROID_RELEASE = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.2-android-preview.1/Frankesso-2.0.2-Android-arm64.apk", "bd6783d576ff7f1401ec200aa2abbe86ac3f3260536d7a3bc99720ee6d4fbe28", "1123436068")
+ANDROID_RELEASE = ("https://github.com/hayleyw7/frankesso-ai/releases/download/v2.0.2-android/Frankesso-2.0.2-Android-arm64.apk", "bd6783d576ff7f1401ec200aa2abbe86ac3f3260536d7a3bc99720ee6d4fbe28", "1123436068")
 
 
 class DownloadPage(HTMLParser):
@@ -60,11 +60,11 @@ def validate(pages):
             else:
                 suffix = "|".join(extensions)
                 url = rf"{re.escape(HOST)}/frankesso/v[0-9]+\.[0-9]+\.[0-9]+/frankesso-[a-z0-9]+(?:[._-][a-z0-9]+)*\.(?:{suffix})"
-                unsigned_preview = attrs.get("data-unsigned-preview") == "true"
-                approved_preview = key == "windows-download" and unsigned_preview and (href, digest, size) == WINDOWS_PREVIEW
-                approved_host = not unsigned_preview and re.fullmatch(url, href or "")
-                approved_android = key == "android-apk-download" and not unsigned_preview and (href, digest, size) == ANDROID_RELEASE
-                if (tag != "a" or not (approved_host or approved_preview or approved_android)
+                unsigned_release = attrs.get("data-unsigned-release") == "true"
+                approved_unsigned_release = key == "windows-download" and unsigned_release and (href, digest, size) == WINDOWS_UNSIGNED_RELEASE
+                approved_host = not unsigned_release and re.fullmatch(url, href or "")
+                approved_android = key == "android-apk-download" and not unsigned_release and (href, digest, size) == ANDROID_RELEASE
+                if (tag != "a" or not (approved_host or approved_unsigned_release or approved_android)
                         or not re.fullmatch(r"[a-f0-9]{64}", digest or "")
                         or not digest.strip("0")
                         or not re.fullmatch(r"[1-9][0-9]{0,11}", size or "")
