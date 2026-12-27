@@ -22,6 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_downloads.py
+      - run: python3 scripts/check_privacy_headings.py
   deploy:
     if: github.event_name != 'pull_request'
     needs: verify-downloads
